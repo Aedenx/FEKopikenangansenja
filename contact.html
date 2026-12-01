@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontak | Kopi Kenangan Senja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <script src="src/app.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+  <body x-data>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="index.php" class="navbar-logo">kenangan<span>senja</span>.</a>
+
+      <div class="navbar-nav">
+        <a href="index.php">Home</a>
+        <a href="about.html">Tentang Kami</a>
+        <a href="product.php">Katalog Beans</a>
+        <a href="promo.php">Promo</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html" class="active">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <a href="#" id="shopping-cart-button">
+          <i data-feather="shopping-cart"></i>
+          <span
+            class="quantity-badge"
+            x-show="$store.cart.quantity > 0"
+            x-text="$store.cart.quantity"
+          ></span>
+        </a>
+        <a href="#" id="hamburger-menu">
+          <div></div>
+          <div></div>
+          <div></div>
+        </a>
+      </div>
+
+      <!-- Shopping Cart Drawer -->
+      <div class="shopping-cart">
+        <h4>Keranjang Biji Kopi</h4>
+        <template x-for="item in $store.cart.items" :key="item.id">
+          <div class="cart-item">
+            <img :src="`img/product/${item.img}`" :alt="item.name" />
+            <div class="item-detail">
+              <h3 x-text="item.name"></h3>
+              <div class="item-price">
+                <span x-text="rupiah(item.price)"></span> &times;
+                <button
+                  type="button"
+                  id="remove"
+                  @click="$store.cart.remove(item.id)"
+                >
+                  &minus;
+                </button>
+                <span x-text="item.quantity"></span>
+                <button type="button" id="add" @click="$store.cart.add(item)">
+                  &plus;
+                </button>
+                &equals;
+                <span x-text="rupiah(item.total)"></span>
+              </div>
+            </div>
+          </div>
+        </template>
+        <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem">
+          Keranjang Kosong
+        </h4>
+        <h4 x-show="$store.cart.items.length">
+          Total : <span x-text="rupiah($store.cart.total)"></span>
+        </h4>
+        <div style="margin-top: 1.5rem" x-show="$store.cart.items.length">
+          <a
+            href="product.php"
+            class="checkout-button"
+            style="display: block; text-align: center"
+            >Lanjut ke Checkout</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <h2><span>Kontak</span> Kami</h2>
+      <p>
+        Halo KopiKenanganSenja! Waktunya ngopi! Dapatkan kopi berkualitas
+        premium yang bikin mood langsung naik. Pesan KopiKenanganSenjaMu
+        sekarang dan hubungi kami lewat form di bawah.
+      </p>
+      <div class="row">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.835848261314!2d106.732456!3d-6.326543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMT93LjUnUyAxMDbCsDQzJzU2LjgiE!5e0!3m2!1sid!2sid!4v1600000000000!5m2!1sid!2sid"
+          class="map"
+          allowfullscreen
+          loading="lazy"
+        ></iframe>
+        <form action="#" method="POST">
+          <div class="input-group">
+            <i data-feather="user"></i
+            ><input type="text" name="name" placeholder="nama" required />
+          </div>
+          <div class="input-group">
+            <i data-feather="mail"></i
+            ><input type="email" name="email" placeholder="email" required />
+          </div>
+          <div class="input-group">
+            <i data-feather="phone"></i
+            ><input type="tel" name="phone" placeholder="no hp" required />
+          </div>
+          <div class="input-group">
+            <i data-feather="message-square"></i
+            ><input type="text" name="message" placeholder="pesan" required />
+          </div>
+          <button type="submit" class="btn">kirim pesan</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="socials">
+        <a href="#"><i data-feather="instagram"></i></a>
+        <a href="#"><i data-feather="twitter"></i></a>
+        <a href="#"><i data-feather="facebook"></i></a>
+      </div>
+      <div class="links">
+        <a href="index.php">Home</a>
+        <a href="about.html">Tentang Kami</a>
+        <a href="product.php">Katalog Beans</a>
+        <a href="promo.php">Promo</a>
+        <a href="blog.html">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Kontak</a>
+      </div>
+      <div class="credit">
+        <p>Created by <a href="#">MuhammadIkhwan</a>. | &copy; 2026.</p>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

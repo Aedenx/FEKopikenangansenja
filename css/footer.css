@@ -1,0 +1,65 @@
+/* ================= Footer ================= */
+footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  padding: 4rem 0 3rem;
+  margin-top: 6rem;
+}
+
+footer .socials {
+  padding: 1rem 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+footer .socials a {
+  color: #fff;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+footer .socials a:hover {
+  background-color: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+footer .links {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+footer .links a {
+  color: var(--text-muted);
+  padding: 0.5rem 1.5rem;
+  font-size: 1.4rem;
+  transition: var(--transition);
+}
+
+footer .links a:hover {
+  color: var(--primary);
+}
+
+footer .credit {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+footer .credit a {
+  color: var(--primary);
+  font-weight: 600;
+}

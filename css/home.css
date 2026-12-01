@@ -1,0 +1,425 @@
+/* ================= Hero Section (Landing Page) ================= */
+.hero {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  align-items: center;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4)),
+    url("../img/kopi.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  padding: 0 7%;
+}
+
+.hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 15rem;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 10, 0) 100%);
+}
+
+.hero .content {
+  max-width: 65rem;
+  z-index: 2;
+}
+
+.hero .content h1 {
+  font-size: 5.6rem;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+}
+
+.hero .content h1 span {
+  color: var(--primary);
+}
+
+.hero .content p {
+  font-size: 1.6rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ================= Running Text / Ticker Below Hero ================= */
+.ticker-bar {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1.3rem 0;
+  position: relative;
+  z-index: 3;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.ticker-bar:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  padding-right: 3.5rem;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.ticker-item span.dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--primary);
+  display: inline-block;
+}
+
+.ticker-item strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================= Featured Products Preview Section ================= */
+.featured-products {
+  padding: 8rem 7% 4rem;
+}
+
+.featured-products h2 {
+  text-align: center;
+  font-size: 3.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.featured-products h2 span {
+  color: var(--primary);
+}
+
+.featured-products > p {
+  text-align: center;
+  max-width: 55rem;
+  margin: 0 auto 4rem;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(27rem, 1fr));
+  gap: 3rem;
+}
+
+.featured-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.featured-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--primary);
+  box-shadow: 0 15px 40px rgba(197, 155, 103, 0.15);
+}
+
+.featured-card img {
+  width: 100%;
+  height: 19rem;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1.6rem;
+  border: 1px solid var(--border-color);
+}
+
+.featured-meta {
+  font-size: 1.25rem;
+  color: var(--primary);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.featured-card h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+
+.featured-desc {
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  margin-bottom: 1.4rem;
+  line-height: 1.6;
+}
+
+.featured-price {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1.6rem;
+}
+
+.featured-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn-cart-mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 1.6rem;
+  background-color: var(--bg-surface);
+  color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-cart-mini:hover {
+  background-color: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+}
+
+.featured-more {
+  text-align: center;
+  margin-top: 4.5rem;
+}
+
+/* ================= Slideshow Image Promo Banner ================= */
+.promo-banner {
+  padding: 3rem 7%;
+}
+
+.banner-slider {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.45s ease;
+}
+
+.banner-slider:hover {
+  border-color: var(--primary);
+  box-shadow: 0 24px 55px rgba(197, 155, 103, 0.2);
+}
+
+.banner-slides-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.banner-slide {
+  min-width: 100%;
+  display: block;
+}
+
+.banner-slide-img {
+  display: block;
+  width: 100%;
+  height: 36rem;
+  object-fit: cover;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease;
+}
+
+.banner-slide:hover .banner-slide-img {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+}
+
+.banner-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 50%;
+  background-color: rgba(10, 10, 10, 0.78);
+  color: #fff;
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+}
+
+.banner-nav-btn:hover {
+  background-color: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.banner-nav-btn.prev {
+  left: 2rem;
+}
+
+.banner-nav-btn.next {
+  right: 2rem;
+}
+
+.banner-dots {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 50px;
+  background-color: rgba(10, 10, 10, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+.banner-dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.banner-dot.active {
+  width: 2.6rem;
+  border-radius: 999px;
+  background-color: var(--primary);
+}
+
+/* ================= Video Section ================= */
+.video-section {
+  padding: 6rem 7%;
+  text-align: center;
+  background-color: var(--bg-surface);
+  margin: 4rem 0;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.video-section h2 {
+  font-size: 3.4rem;
+  margin-bottom: 1rem;
+}
+
+.video-section p {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  max-width: 55rem;
+  margin: 0 auto;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  max-width: 90rem;
+  margin: 2.5rem auto 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--border-color);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* ================= Scroll Reveal Animation ================= */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(36px) scale(0.985);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .ticker-track {
+    animation: none;
+  }
+
+  .banner-slides-track {
+    transition: none;
+  }
+}

@@ -546,10 +546,9 @@
         // Hitung TDS akhir (target ideal: 1.15% - 1.45%)
         const finalTds = Number((finalExtraction * 0.072).toFixed(2));
 
-        // Hitung suhu akhir
-        const endTemp = Math.round(
-          startTemp - brewMins * 2.6 - (addCold ? 14 : 0),
-        );
+        // Hitung suhu akhir di cangkir (memperhitungkan perpindahan panas + opsi air dingin)
+        const coolingDrop = brewMins * 4.2 + (addCold ? 16 : 0);
+        const endTemp = Math.max(45, Math.round(startTemp - coolingDrop));
 
         return {
           grindIdx,
@@ -688,11 +687,11 @@
         if (data.endTemp <= 65) {
           drinkEl.textContent = "Siap Saji";
           drinkEl.style.color = "#6ab04c";
-          drinkDescEl.textContent = `Suhu turun ke ${data.endTemp}°C — aman langsung dinikmati`;
+          drinkDescEl.textContent = `Suhu akhir ${data.endTemp}°C — aman & nikmat langsung diminum`;
         } else {
           drinkEl.textContent = "Terlalu Panas";
-          drinkEl.style.color = "#fff";
-          drinkDescEl.textContent = `Suhu akhir ${data.endTemp}°C (masih di atas 65°C)`;
+          drinkEl.style.color = "#ff6b6b";
+          drinkDescEl.textContent = `Suhu akhir ${data.endTemp}°C (masih di atas 65°C, tunggu sejenak atau tambah air dingin)`;
         }
 
         // Kartu 2: Jendela Kepekatan Ideal

@@ -176,7 +176,7 @@
       </div>
     </section>
 
-    <!-- 4. Split-Screen Lini Produk & Tab Kategori (Terinspirasi Tuku) -->
+    <!-- 4. Split-Screen Lini Produk & Tab Kategori -->
     <section
       class="split-showcase reveal-item"
       id="featured-products"
@@ -319,7 +319,7 @@
       </div>
     </section>
 
-    <!-- 6. Papan Buletin Surat Kabar Senja (Terinspirasi Mading Tuku) -->
+    <!-- 6. Papan Buletin Surat Kabar Senja -->
     <section class="bulletin-board reveal-item" aria-label="Surat Kabar Senja">
       <div class="bulletin-header">
         <div>
@@ -447,7 +447,7 @@
         <div class="modal-content">
           <img
             id="modal-prod-img"
-            src="img/product/1.jpg"
+            src="img/product/robusta-brazil.jpg"
             alt="Detail Produk"
           />
           <div>
@@ -464,14 +464,14 @@
                 margin-bottom: 1rem;
               "
             ></p>
-            <p
+            <div
               id="modal-prod-stock"
               style="
                 font-size: 1.4rem;
                 color: var(--text-main);
                 font-weight: 500;
               "
-            ></p>
+            ></div>
             <div
               class="product-price"
               id="modal-prod-price"
@@ -520,7 +520,7 @@
         ></h3>
         <img
           id="blog-modal-img"
-          src="img/liniproduk.jpg"
+          src="img/kopi.jpg"
           alt="Artikel Kopi"
           style="
             width: 100%;
@@ -590,18 +590,25 @@
         );
         animateCounter(document.getElementById("stat-quality"), 100, "%", 1300);
 
-        // 3. Render Split-Screen Lini Produk dengan Filter Tab (Terinspirasi Tuku)
+        // 3. Render Split-Screen Lini Produk dengan Filter Tab (Kategori & Roast Level)
         const splitListEl = document.getElementById("split-beans-list");
-        const renderSplitBeans = (roastFilter = "all") => {
+        const renderSplitBeans = (filterVal = "all") => {
           if (!splitListEl) return;
           const allBeans = getProducts();
+          const keyword = filterVal.trim().toLowerCase();
           const filtered =
-            roastFilter === "all"
+            keyword === "all"
               ? allBeans
               : allBeans.filter(
                   (p) =>
-                    p.roast_level.toLowerCase() === roastFilter.toLowerCase(),
+                    (p.category && p.category.toLowerCase() === keyword) ||
+                    (p.roast_level && p.roast_level.toLowerCase() === keyword),
                 );
+
+          if (filtered.length === 0) {
+            splitListEl.innerHTML = `<p style="font-size:1.35rem; color:var(--text-muted); padding:1rem 0;">Belum ada produk pada kategori ini.</p>`;
+            return;
+          }
 
           splitListEl.innerHTML = filtered
             .map(
@@ -687,8 +694,8 @@
 
         // 7. Animasi Bounce Ikon Keranjang + Refresh Stok Split-Screen saat Checkout
         const origAddToCart = window.addToCart;
-        window.addToCart = (id) => {
-          origAddToCart(id);
+        window.addToCart = (id, options = null) => {
+          origAddToCart(id, options);
           const cartBtn = document.getElementById("shopping-cart-button");
           if (cartBtn) {
             cartBtn.classList.remove("cart-bounce");

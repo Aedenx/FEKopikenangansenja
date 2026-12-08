@@ -7,138 +7,48 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/style.css" />
     <script src="https://unpkg.com/feather-icons"></script>
-
-    <script src="src/app.js"></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
-    ></script>
   </head>
-  <body x-data>
-    <!-- Navbar -->
-    <nav class="navbar">
-      <a href="index.php" class="navbar-logo">kenangan<span>senja</span>.</a>
+  <body>
+    <div id="global-header"></div>
 
-      <div class="navbar-nav">
-        <a href="index.php">Home</a>
-        <a href="about.html" class="active">Tentang Kami</a>
-        <a href="product.php">Katalog Beans</a>
-        <a href="promo.php">Promo</a>
-        <a href="blog.html">Blog</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contact.html">Kontak</a>
-      </div>
+    <section class="section-block" id="about">
+      <h2 class="section-title"><span>Tentang</span> Kami</h2>
+      <p class="section-subtitle">
+        Mengenal lebih dekat perjalanan Kopi Kenangan Senja dalam menyangrai dan
+        menghadirkan biji kopi nusantara serta pilihan terbaik untuk seduhanmu.
+      </p>
 
-      <div class="navbar-extra">
-        <a href="#" id="shopping-cart-button">
-          <i data-feather="shopping-cart"></i>
-          <span
-            class="quantity-badge"
-            x-show="$store.cart.quantity > 0"
-            x-text="$store.cart.quantity"
-          ></span>
-        </a>
-        <a href="#" id="hamburger-menu">
-          <div></div>
-          <div></div>
-          <div></div>
-        </a>
-      </div>
-
-      <!-- Shopping Cart Drawer -->
-      <div class="shopping-cart">
-        <h4>Keranjang Biji Kopi</h4>
-        <template x-for="item in $store.cart.items" :key="item.id">
-          <div class="cart-item">
-            <img :src="`img/product/${item.img}`" :alt="item.name" />
-            <div class="item-detail">
-              <h3 x-text="item.name"></h3>
-              <div class="item-price">
-                <span x-text="rupiah(item.price)"></span> &times;
-                <button
-                  type="button"
-                  id="remove"
-                  @click="$store.cart.remove(item.id)"
-                >
-                  &minus;
-                </button>
-                <span x-text="item.quantity"></span>
-                <button type="button" id="add" @click="$store.cart.add(item)">
-                  &plus;
-                </button>
-                &equals;
-                <span x-text="rupiah(item.total)"></span>
-              </div>
-            </div>
-          </div>
-        </template>
-        <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem">
-          Keranjang Kosong
-        </h4>
-        <h4 x-show="$store.cart.items.length">
-          Total : <span x-text="rupiah($store.cart.total)"></span>
-        </h4>
-        <div style="margin-top: 1.5rem" x-show="$store.cart.items.length">
-          <a
-            href="product.php"
-            class="checkout-button"
-            style="display: block; text-align: center"
-            >Lanjut ke Checkout</a
+      <div class="about-row">
+        <img src="img/kopi.jpg" alt="Tentang Kopi Kenangan Senja" />
+        <div class="about-content">
+          <h3>Dari Biji Pilihan ke Cangkir Penuh Cerita</h3>
+          <p>
+            Kopi Kenangan Senja lahir dari kecintaan pada proses penyangraian
+            yang presisi dan karakter alami setiap biji kopi. Kami menyeleksi
+            beans dari berbagai daerah penghasil kopi unggulan agar aroma dan
+            kekayaan rasanya tetap terjaga.
+          </p>
+          <p>
+            Baik untuk seduhan manual brew di rumah maupun espresso harian,
+            setiap batch kami sangrai dengan perhatian penuh terhadap tingkat
+            kematangan (roast level) dan kesegaran kemasan.
+          </p>
+          <a href="product.html" class="cta" style="margin-top: 1rem"
+            >Jelajahi Katalog Beans</a
           >
-        </div>
-      </div>
-    </nav>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-      <h2><span>Tentang</span> Kami</h2>
-      <div class="row">
-        <div class="about-img">
-          <img src="img/tentangkami.jpg" alt="Tentang Kami" />
-        </div>
-        <div class="content">
-          <h3>Kenapa memilih kopi kami?</h3>
-          <p>
-            Karena setiap tegukan bukan cuma soal rasa, tapi tentang cerita yang
-            dibawa dari biji ke hati. Kopi kami diseduh dengan kenangan,
-            disajikan dengan ketulusan, dan dinikmati bersama senja yang tak
-            pernah terburu-buru.
-          </p>
-          <p>
-            Bukan sekadar kopi, ini tentang perjalanan rasa dari pahit yang
-            jujur, hingga manis yang datang belakangan, seperti hidup… yang
-            pelan-pelan bisa kamu nikmati juga..
-          </p>
         </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-      <div class="socials">
-        <a href="#"><i data-feather="instagram"></i></a>
-        <a href="#"><i data-feather="twitter"></i></a>
-        <a href="#"><i data-feather="facebook"></i></a>
-      </div>
-      <div class="links">
-        <a href="index.php">Home</a>
-        <a href="about.html">Tentang Kami</a>
-        <a href="product.php">Katalog Beans</a>
-        <a href="promo.php">Promo</a>
-        <a href="blog.html">Blog</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contact.html">Kontak</a>
-      </div>
-      <div class="credit">
-        <p>Created by <a href="#">MuhammadIkhwan</a>. | &copy; 2026.</p>
-      </div>
-    </footer>
+    <div id="global-footer"></div>
 
-    <script src="js/script.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

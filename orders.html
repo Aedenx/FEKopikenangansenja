@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat Pesanan | Kopi Kenangan Senja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body>
+    <div id="global-header"></div>
+
+    <section class="section-block" style="max-width: 105rem; margin: 0 auto">
+      <h2 class="section-title">Riwayat <span>Pesanan</span></h2>
+      <p class="section-subtitle">
+        Pantau kode order, tanggal transaksi, serta rincian biji kopi yang telah
+        dipesan (tersimpan di LocalStorage browser).
+      </p>
+
+      <div
+        style="display: flex; justify-content: flex-end; margin-bottom: 2rem"
+      >
+        <button type="button" class="btn-product-detail" id="reset-demo-btn">
+          <i data-feather="refresh-cw" width="15" height="15"></i>
+          <span>Reset Stok &amp; Riwayat Demo</span>
+        </button>
+      </div>
+
+      <div id="orders-container"></div>
+    </section>
+
+    <div id="global-footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      document
+        .getElementById("reset-demo-btn")
+        ?.addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
+          localStorage.removeItem(STORAGE_KEYS.ORDERS);
+          localStorage.removeItem(STORAGE_KEYS.CART);
+          renderCartDrawer();
+          renderOrdersPage();
+          showToast("Data stok awal dan riwayat pesanan berhasil di-reset!");
+        });
+    </script>
+  </body>
+</html>

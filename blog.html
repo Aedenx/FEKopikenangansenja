@@ -7,160 +7,72 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="css/style.css" />
     <script src="https://unpkg.com/feather-icons"></script>
-
-    <script src="src/app.js"></script>
-    <script
-      defer
-      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
-    ></script>
   </head>
-  <body x-data>
-    <!-- Navbar -->
-    <nav class="navbar">
-      <a href="index.php" class="navbar-logo">kenangan<span>senja</span>.</a>
+  <body>
+    <div id="global-header"></div>
 
-      <div class="navbar-nav">
-        <a href="index.php">Home</a>
-        <a href="about.html">Tentang Kami</a>
-        <a href="product.php">Katalog Beans</a>
-        <a href="promo.php">Promo</a>
-        <a href="blog.html" class="active">Blog</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contact.html">Kontak</a>
-      </div>
-
-      <div class="navbar-extra">
-        <a href="#" id="shopping-cart-button">
-          <i data-feather="shopping-cart"></i>
-          <span
-            class="quantity-badge"
-            x-show="$store.cart.quantity > 0"
-            x-text="$store.cart.quantity"
-          ></span>
-        </a>
-        <a href="#" id="hamburger-menu">
-          <div></div>
-          <div></div>
-          <div></div>
-        </a>
-      </div>
-
-      <!-- Shopping Cart Drawer -->
-      <div class="shopping-cart">
-        <h4>Keranjang Biji Kopi</h4>
-        <template x-for="item in $store.cart.items" :key="item.id">
-          <div class="cart-item">
-            <img :src="`img/product/${item.img}`" :alt="item.name" />
-            <div class="item-detail">
-              <h3 x-text="item.name"></h3>
-              <div class="item-price">
-                <span x-text="rupiah(item.price)"></span> &times;
-                <button
-                  type="button"
-                  id="remove"
-                  @click="$store.cart.remove(item.id)"
-                >
-                  &minus;
-                </button>
-                <span x-text="item.quantity"></span>
-                <button type="button" id="add" @click="$store.cart.add(item)">
-                  &plus;
-                </button>
-                &equals;
-                <span x-text="rupiah(item.total)"></span>
-              </div>
-            </div>
-          </div>
-        </template>
-        <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem">
-          Keranjang Kosong
-        </h4>
-        <h4 x-show="$store.cart.items.length">
-          Total : <span x-text="rupiah($store.cart.total)"></span>
-        </h4>
-        <div style="margin-top: 1.5rem" x-show="$store.cart.items.length">
-          <a
-            href="product.php"
-            class="checkout-button"
-            style="display: block; text-align: center"
-            >Lanjut ke Checkout</a
-          >
-        </div>
-      </div>
-    </nav>
-
-    <!-- Blog Section -->
-    <section id="blog" class="blog">
-      <h2><span>Artikel</span> Terbaru</h2>
-      <p>
-        Jelajahi berbagai wawasan menarik, tips penyeduhan, dan filosofi seputar
-        dunia kopi bersama kami.
+    <section class="section-block" id="blog">
+      <h2 class="section-title"><span>Blog</span> Kopi</h2>
+      <p class="section-subtitle">
+        Catatan seputar proses sangrai, profil rasa biji kopi, serta panduan
+        seduh praktis untuk menemani ritual ngopi setiap hari.
       </p>
-      <div class="row">
-        <div class="blog-card">
-          <img src="img/blog/blog1.jpg" alt="blog 1" />
-          <div class="blog-content">
-            <h3>Kenapa Kopi Itu Filosofis?</h3>
-            <p>
-              Kopi bukan sekadar minuman, tapi perjalanan. Simak bagaimana
-              setiap biji kopi menyimpan kisah dan kenangan.
-            </p>
-            <a href="blog-detail-1.html">Baca Selengkapnya &rarr;</a>
-          </div>
-        </div>
 
-        <div class="blog-card">
-          <img src="img/blog/blog2.jpg" alt="blog 2" />
-          <div class="blog-content">
-            <h3>Tips Menyeduh Kopi Manual di Rumah</h3>
-            <p>
-              Dari V60 hingga French Press — pelajari teknik seduh manual yang
-              membuat kopimu lebih nikmat!
-            </p>
-            <a href="blog-detail-2.html">Baca Selengkapnya &rarr;</a>
-          </div>
-        </div>
-
-        <div class="blog-card">
-          <img src="img/blog/blog3.jpg" alt="blog 3" />
-          <div class="blog-content">
-            <h3>Rekomendasi Coffee Shop di Jogja</h3>
-            <p>
-              Buat kamu penikmat kopi dan senja, ini dia tempat paling cozy buat
-              nongkrong di Yogyakarta!
-            </p>
-            <a href="blog-detail-3.html">Baca Selengkapnya &rarr;</a>
-          </div>
-        </div>
-      </div>
+      <div class="cards-grid" id="blog-grid"></div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-      <div class="socials">
-        <a href="#"><i data-feather="instagram"></i></a>
-        <a href="#"><i data-feather="twitter"></i></a>
-        <a href="#"><i data-feather="facebook"></i></a>
+    <!-- Modal Detail Artikel -->
+    <div class="modal" id="blog-detail-modal" role="dialog" aria-modal="true">
+      <div
+        class="modal-container"
+        style="width: 72rem; max-height: 88vh; overflow-y: auto"
+      >
+        <button
+          type="button"
+          class="close-icon"
+          id="close-blog-modal"
+          aria-label="Tutup Artikel"
+        >
+          <i data-feather="x"></i>
+        </button>
+        <p
+          id="blog-modal-tag"
+          style="
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+          "
+        ></p>
+        <h3
+          id="blog-modal-title"
+          style="font-size: 2.4rem; margin-bottom: 1.6rem"
+        ></h3>
+        <img
+          id="blog-modal-img"
+          src="img/liniproduk.jpg"
+          alt="Artikel Kopi"
+          style="
+            width: 100%;
+            height: 24rem;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+          "
+        />
+        <div id="blog-modal-body"></div>
       </div>
-      <div class="links">
-        <a href="index.php">Home</a>
-        <a href="about.html">Tentang Kami</a>
-        <a href="product.php">Katalog Beans</a>
-        <a href="promo.php">Promo</a>
-        <a href="blog.html">Blog</a>
-        <a href="faq.html">FAQ</a>
-        <a href="contact.html">Kontak</a>
-      </div>
-      <div class="credit">
-        <p>Created by <a href="#">MuhammadIkhwan</a>. | &copy; 2026.</p>
-      </div>
-    </footer>
+    </div>
 
-    <script src="js/script.js"></script>
+    <div id="global-footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
   </body>
 </html>

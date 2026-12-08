@@ -1,19 +1,13 @@
 <?php
-$host = 'localhost';
+$host = '127.0.0.1';
 $user = 'root';
-$pass = ''; // Default Laragon kosong
+$pass = '';
 $db   = 'db_kenangansenja';
 
 $conn = mysqli_connect($host, $user, $pass, $db);
 
 if (!$conn) {
-    http_response_code(500);
-    if (php_sapi_name() !== 'cli' && str_contains($_SERVER['SCRIPT_NAME'] ?? '', '/api/')) {
-        header('Content-Type: application/json');
-        echo json_encode(['success' => false, 'message' => 'Koneksi database gagal.']);
-        exit;
-    }
-    die("Koneksi database gagal: " . mysqli_connect_error());
+    die('Koneksi database lokal gagal: ' . mysqli_connect_error());
 }
 
 mysqli_set_charset($conn, 'utf8mb4');

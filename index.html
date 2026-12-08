@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home | Kopi Kenangan Senja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://unpkg.com/feather-icons"></script>
+  </head>
+  <body>
+    <div id="global-header"></div>
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+
+    <!-- Audio Backsound Loop Otomatis -->
+    <audio
+      id="bg-music"
+      src="audio/bgm.mp3"
+      autoplay
+      loop
+      preload="auto"
+    ></audio>
+
+    <button
+      type="button"
+      class="bgm-control"
+      id="bgm-toggle-btn"
+      aria-label="Kontrol Musik Latar"
+    >
+      <span class="bgm-eq" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span id="bgm-label">Putar Musik</span>
+    </button>
+
+    <!-- 1. Hero Section + Ken Burns Zoom + Partikel + Statistik Animasi -->
+    <section class="hero" id="home" style="background-image: none">
+      <div class="hero-bg-zoom" aria-hidden="true"></div>
+      <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
+
+      <main class="content">
+        <h1 class="hero-animate hero-delay-1">
+          Mari Nikmati Biji <span>Kopi</span> Pilihan
+        </h1>
+        <p class="hero-animate hero-delay-2">
+          Biarkan Kopi Kenangan Senja menjadi teman seduhmu setiap hari. Selamat
+          datang di katalog biji kopi pilihan yang disangrai segar dengan
+          presisi untuk menjaga aroma dan karakter rasa terbaik di setiap
+          cangkir.
+        </p>
+        <div
+          class="hero-animate hero-delay-3"
+          style="display: flex; flex-wrap: wrap; gap: 1.4rem"
+        >
+          <a href="product.html" class="cta cta-pulse">Lihat Katalog Beans</a>
+          <a
+            href="brew-guide.html"
+            class="cta"
+            style="
+              background: rgba(20, 20, 20, 0.85);
+              color: #fff;
+              border: 1px solid var(--primary) !important;
+              box-shadow: none;
+            "
+            >Simulator Seduh</a
+          >
+        </div>
+
+        <div class="hero-stats hero-animate hero-delay-4">
+          <div class="hero-stat-item">
+            <strong id="stat-variants">0 Varian</strong>
+            <span>Single Origin &amp; Blend</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong id="stat-total-stock">0 Pack</strong>
+            <span>Stok Fresh Roast Siap Kirim</span>
+          </div>
+          <div class="hero-stat-item">
+            <strong id="stat-quality">0%</strong>
+            <span>Biji Kopi Pilihan Nusantara &amp; Dunia</span>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- 2. Running Text / Ticker -->
+    <div class="ticker-bar" aria-label="Informasi Promo dan Roastery">
+      <div class="ticker-track">
+        <div class="ticker-group">
+          <div class="ticker-item">
+            <span class="dot"></span> <strong>FRESH ROAST</strong> setiap minggu
+            untuk menjaga aroma &amp; rasa
+          </div>
+          <div class="ticker-item">
+            <span class="dot"></span> Promo bulan ini:
+            <strong>Beli 2 Gratis 1</strong> biji kopi 250g
+          </div>
+          <div class="ticker-item">
+            <span class="dot"></span> Tersedia varian
+            <strong>Aceh Gayo, Sumatra Mandheling &amp; Arabica Blend</strong>
+          </div>
+          <div class="ticker-item">
+            <span class="dot"></span> Pengiriman diproses
+            <strong>1&times;24 jam</strong> setelah konfirmasi pembayaran
+          </div>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <div class="ticker-item">
+            <span class="dot"></span> <strong>FRESH ROAST</strong> setiap minggu
+            untuk menjaga aroma &amp; rasa
+          </div>
+          <div class="ticker-item">
+            <span class="dot"></span> Promo bulan ini:
+            <strong>Beli 2 Gratis 1</strong> biji kopi 250g
+          </div>
+          <div class="ticker-item">
+            <span class="dot"></span> Tersedia varian
+            <strong>Aceh Gayo, Sumatra Mandheling &amp; Arabica Blend</strong>
+          </div>
+          <div class="ticker-item">
+            <span class="dot"></span> Pengiriman diproses
+            <strong>1&times;24 jam</strong> setelah konfirmasi pembayaran
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Keunggulan Roastery -->
+    <section class="features-strip" aria-label="Keunggulan Kopi Kenangan Senja">
+      <div class="feature-box reveal-item" style="--stagger-delay: 0ms">
+        <div class="feature-icon"><i data-feather="award"></i></div>
+        <div>
+          <h4>Biji Kopi Terkurasi</h4>
+          <p>
+            Dipilih langsung dari kebun dataran tinggi terbaik dengan sortasi
+            ketat bebas cacat biji.
+          </p>
+        </div>
+      </div>
+      <div class="feature-box reveal-item" style="--stagger-delay: 100ms">
+        <div class="feature-icon"><i data-feather="sun"></i></div>
+        <div>
+          <h4>Fresh Small-Batch Roast</h4>
+          <p>
+            Disangrai rutin dalam skala terukur untuk menjaga profil rasa dan
+            aroma alami tetap optimal.
+          </p>
+        </div>
+      </div>
+      <div class="feature-box reveal-item" style="--stagger-delay: 200ms">
+        <div class="feature-icon"><i data-feather="sliders"></i></div>
+        <div>
+          <h4>Simulator Ekstraksi Seduh</h4>
+          <p>
+            Dilengkapi grafik simulasi gilingan, suhu, &amp; waktu untuk V60,
+            Espresso, hingga Tubruk.
+          </p>
+        </div>
+      </div>
+      <div class="feature-box reveal-item" style="--stagger-delay: 300ms">
+        <div class="feature-icon"><i data-feather="package"></i></div>
+        <div>
+          <h4>Kemasan One-Way Valve</h4>
+          <p>
+            Dikemas kedap udara agar kesegaran biji kopi bertahan maksimal
+            hingga cangkir terakhir.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Split-Screen Lini Produk & Tab Kategori (Terinspirasi Tuku) -->
+    <section
+      class="split-showcase reveal-item"
+      id="featured-products"
+      aria-label="Lini Produk Kopi Kenangan Senja"
+    >
+      <div class="split-visual">
+        <h3>Lini Produk <span>Kopi Kenangan Senja</span></h3>
+        <div class="split-visual-badge">
+          <i data-feather="coffee" width="16" height="16"></i>
+          <span>Fresh Roast 250g &bull; Siap Kirim</span>
+        </div>
+      </div>
+
+      <div class="split-menu-panel">
+        <div>
+          <div class="split-tabs" id="split-roast-tabs">
+            <button type="button" class="split-tab-btn active" data-roast="all">
+              Semua Produk
+            </button>
+            <button
+              type="button"
+              class="split-tab-btn"
+              data-roast="Single Origin"
+            >
+              Single Origin
+            </button>
+            <button
+              type="button"
+              class="split-tab-btn"
+              data-roast="House Blend"
+            >
+              House Blend
+            </button>
+            <button
+              type="button"
+              class="split-tab-btn"
+              data-roast="Kopi Botolan"
+            >
+              Kopi Botolan
+            </button>
+            <button
+              type="button"
+              class="split-tab-btn"
+              data-roast="Paket Bundling"
+            >
+              Paket Bundling
+            </button>
+          </div>
+
+          <div class="split-beans-list" id="split-beans-list"></div>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.4rem;
+            border-top: 1px dashed var(--border-color);
+          "
+        >
+          <span style="font-size: 1.25rem; color: var(--text-muted)"
+            >Klik nama beans untuk detail, atau tombol <strong>+</strong> untuk
+            masuk keranjang.</span
+          >
+          <a href="product.html" class="btn-product-detail">
+            <span>Katalog Lengkap</span>
+            <i data-feather="arrow-right" width="15" height="15"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Slideshow Image Promo Banner -->
+    <section
+      class="promo-banner reveal-item"
+      aria-label="Slideshow Banner Promo"
+    >
+      <div class="banner-slider" id="banner-slider">
+        <div class="banner-slides-track">
+          <a href="promo.html" class="banner-slide">
+            <img
+              src="img/promo/banner2.png"
+              alt="Slide Banner Promo 1"
+              class="banner-slide-img"
+            />
+          </a>
+          <a href="promo.html" class="banner-slide">
+            <img
+              src="img/promo/banner3.png"
+              alt="Slide Banner Promo 2"
+              class="banner-slide-img"
+            />
+          </a>
+          <a href="promo.html" class="banner-slide">
+            <img
+              src="img/promo/banner.jpg"
+              alt="Slide Banner Promo 3"
+              class="banner-slide-img"
+            />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          class="banner-nav-btn prev"
+          id="banner-prev"
+          aria-label="Slide Sebelumnya"
+        >
+          <i data-feather="chevron-left"></i>
+        </button>
+        <button
+          type="button"
+          class="banner-nav-btn next"
+          id="banner-next"
+          aria-label="Slide Berikutnya"
+        >
+          <i data-feather="chevron-right"></i>
+        </button>
+
+        <div class="banner-dots">
+          <button
+            type="button"
+            class="banner-dot active"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            type="button"
+            class="banner-dot"
+            aria-label="Slide 2"
+          ></button>
+          <button
+            type="button"
+            class="banner-dot"
+            aria-label="Slide 3"
+          ></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Papan Buletin Surat Kabar Senja (Terinspirasi Mading Tuku) -->
+    <section class="bulletin-board reveal-item" aria-label="Surat Kabar Senja">
+      <div class="bulletin-header">
+        <div>
+          <span class="bulletin-stamp">Surat Kabar Senja</span>
+          <p
+            style="
+              font-size: 1.35rem;
+              color: var(--text-muted);
+              margin-top: 1rem;
+            "
+          >
+            Catatan seputar proses sangrai, cerita petani kopi, dan panduan
+            menyeduh di rumah.
+          </p>
+        </div>
+        <a href="blog.html" class="btn-product-detail">
+          <span>Semua Artikel</span>
+          <i data-feather="book-open" width="15" height="15"></i>
+        </a>
+      </div>
+
+      <div class="bulletin-posters" id="home-blog-grid"></div>
+    </section>
+
+    <!-- 7. Ulasan Pelanggan -->
+    <section class="section-block" style="padding-top: 3rem">
+      <h2 class="section-title reveal-item">Kata <span>Penikmat Kopi</span></h2>
+      <p class="section-subtitle reveal-item">
+        Pengalaman para pelanggan yang menjadikan Kopi Kenangan Senja sebagai
+        teman seduh harian.
+      </p>
+
+      <div class="cards-grid">
+        <article
+          class="testimonial-card reveal-item"
+          style="--stagger-delay: 0ms"
+        >
+          <div>
+            <div class="testimonial-stars">
+              &#9733;&#9733;&#9733;&#9733;&#9733;
+            </div>
+            <p class="testimonial-quote">
+              "Aceh Gayo-nya harum banget pas baru dibuka kemasannya. Diseduh
+              pakai V60 rasio 1:15 rasanya clean dan manisnya keluar."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <strong>Deni Setiawan</strong>
+            <span>Home Brewer &bull; V60 Enthusiast</span>
+          </div>
+        </article>
+
+        <article
+          class="testimonial-card reveal-item"
+          style="--stagger-delay: 120ms"
+        >
+          <div>
+            <div class="testimonial-stars">
+              &#9733;&#9733;&#9733;&#9733;&#9733;
+            </div>
+            <p class="testimonial-quote">
+              "Primo Passo cocok banget buat base es kopi susu di rumah.
+              Cremanya tebal dan karakter cokelatnya tetap berasa."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <strong>Apriyansyah</strong>
+            <span>Espresso &amp; Latte Lover</span>
+          </div>
+        </article>
+
+        <article
+          class="testimonial-card reveal-item"
+          style="--stagger-delay: 240ms"
+        >
+          <div>
+            <div class="testimonial-stars">
+              &#9733;&#9733;&#9733;&#9733;&#9733;
+            </div>
+            <p class="testimonial-quote">
+              "Fitur simulator seduhnya ngebantu banget buat pemula biar nggak
+              salah takaran gilingan, suhu air, dan durasi seduhnya."
+            </p>
+          </div>
+          <div class="testimonial-author">
+            <strong>Muhammad Ikhwan</strong>
+            <span>Pelanggan Sumatra Mandheling</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. Video Tentang Kopi -->
+    <section class="video-section reveal-item">
+      <h2 class="section-title">Fakta Menarik <span>Tentang Kopi</span></h2>
+      <p class="section-subtitle" style="margin-bottom: 0">
+        Nikmati video singkat tentang kopi yang akan menambah wawasan dan
+        kecintaanmu pada setiap seduhan.
+      </p>
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/qZ8F21JsTOU"
+          title="10 Fakta Menarik Tentang Kopi"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- Modal Detail Produk -->
+    <div
+      class="modal"
+      id="product-detail-modal"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-container">
+        <button
+          type="button"
+          class="close-icon"
+          id="close-detail-modal"
+          aria-label="Tutup Detail"
+        >
+          <i data-feather="x"></i>
+        </button>
+        <div class="modal-content">
+          <img
+            id="modal-prod-img"
+            src="img/product/1.jpg"
+            alt="Detail Produk"
+          />
+          <div>
+            <div class="product-specs" id="modal-prod-meta"></div>
+            <h3
+              id="modal-prod-title"
+              style="font-size: 2.2rem; margin-bottom: 0.8rem"
+            ></h3>
+            <p
+              id="modal-prod-desc"
+              style="
+                font-size: 1.4rem;
+                color: var(--text-muted);
+                margin-bottom: 1rem;
+              "
+            ></p>
+            <p
+              id="modal-prod-stock"
+              style="
+                font-size: 1.4rem;
+                color: var(--text-main);
+                font-weight: 500;
+              "
+            ></p>
+            <div
+              class="product-price"
+              id="modal-prod-price"
+              style="margin: 1.2rem 0"
+            ></div>
+            <button
+              type="button"
+              class="btn-product-add"
+              id="modal-prod-add"
+              style="width: 100%"
+            >
+              <i data-feather="shopping-cart" width="16" height="16"></i>
+              <span>Tambah ke Keranjang</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Detail Artikel -->
+    <div class="modal" id="blog-detail-modal" role="dialog" aria-modal="true">
+      <div
+        class="modal-container"
+        style="width: 72rem; max-height: 88vh; overflow-y: auto"
+      >
+        <button
+          type="button"
+          class="close-icon"
+          id="close-blog-modal"
+          aria-label="Tutup Artikel"
+        >
+          <i data-feather="x"></i>
+        </button>
+        <p
+          id="blog-modal-tag"
+          style="
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+          "
+        ></p>
+        <h3
+          id="blog-modal-title"
+          style="font-size: 2.4rem; margin-bottom: 1.6rem"
+        ></h3>
+        <img
+          id="blog-modal-img"
+          src="img/liniproduk.jpg"
+          alt="Artikel Kopi"
+          style="
+            width: 100%;
+            height: 24rem;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 1.2rem;
+          "
+        />
+        <div id="blog-modal-body"></div>
+      </div>
+    </div>
+
+    <div id="global-footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // 1. Generate Partikel Aroma Kopi di Hero
+        const particlesBox = document.getElementById("hero-particles");
+        if (particlesBox) {
+          for (let i = 0; i < 18; i++) {
+            const dot = document.createElement("span");
+            dot.className = "hero-particle";
+            dot.style.left = `${Math.random() * 100}%`;
+            dot.style.animationDuration = `${7 + Math.random() * 8}s`;
+            dot.style.animationDelay = `${Math.random() * 5}s`;
+            const size = 4 + Math.random() * 5;
+            dot.style.width = `${size}px`;
+            dot.style.height = `${size}px`;
+            particlesBox.appendChild(dot);
+          }
+        }
+
+        // 2. Animasi Counter Angka Statistik di Hero
+        const animateCounter = (el, target, suffix, duration = 1300) => {
+          if (!el) return;
+          const startTime = performance.now();
+          const step = (now) => {
+            const progress = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const currentVal = Math.round(eased * target);
+            el.textContent = `${currentVal}${suffix}`;
+            if (progress < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+
+        const products = getProducts();
+        const totalStock = products.reduce(
+          (sum, p) => sum + Number(p.stock || 0),
+          0,
+        );
+        animateCounter(
+          document.getElementById("stat-variants"),
+          products.length,
+          " Varian",
+          1100,
+        );
+        animateCounter(
+          document.getElementById("stat-total-stock"),
+          totalStock,
+          " Pack",
+          1400,
+        );
+        animateCounter(document.getElementById("stat-quality"), 100, "%", 1300);
+
+        // 3. Render Split-Screen Lini Produk dengan Filter Tab (Terinspirasi Tuku)
+        const splitListEl = document.getElementById("split-beans-list");
+        const renderSplitBeans = (roastFilter = "all") => {
+          if (!splitListEl) return;
+          const allBeans = getProducts();
+          const filtered =
+            roastFilter === "all"
+              ? allBeans
+              : allBeans.filter(
+                  (p) =>
+                    p.roast_level.toLowerCase() === roastFilter.toLowerCase(),
+                );
+
+          splitListEl.innerHTML = filtered
+            .map(
+              (p) => `
+              <div class="split-bean-row">
+                <div class="split-bean-info" style="cursor:pointer;" onclick="openProductDetail(${p.id})">
+                  <img src="img/product/${p.img}" alt="${p.name}">
+                  <div>
+                    <strong>${p.name}</strong>
+                    <span>${formatRupiah(p.price)} &bull; Stok ${p.stock}</span>
+                  </div>
+                </div>
+                <button type="button" class="split-quick-add" title="Tambah ke Keranjang" onclick="addToCart(${p.id})">+</button>
+              </div>
+            `,
+            )
+            .join("");
+        };
+
+        renderSplitBeans("all");
+
+        document.querySelectorAll(".split-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".split-tab-btn")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderSplitBeans(btn.dataset.roast);
+          });
+        });
+
+        // 4. Render Papan Buletin Surat Kabar Senja dari BLOG_ARTICLES lokal
+        const homeBlogGrid = document.getElementById("home-blog-grid");
+        if (homeBlogGrid && typeof BLOG_ARTICLES !== "undefined") {
+          homeBlogGrid.innerHTML = BLOG_ARTICLES.map(
+            (post) => `
+            <article class="poster-card">
+              <div class="poster-pin" aria-hidden="true"></div>
+              <img src="${post.img}" alt="${post.title}">
+              <span class="badge-pill">${post.tag}</span>
+              <h4>${post.title}</h4>
+              <p>${post.excerpt}</p>
+              <button type="button" class="btn-product-detail" style="width:100%;" onclick="openBlogModal('${post.id}')">
+                <span>Baca Selengkapnya</span>
+                <i data-feather="arrow-right" width="15" height="15"></i>
+              </button>
+            </article>
+          `,
+          ).join("");
+        }
+
+        if (typeof feather !== "undefined") feather.replace();
+
+        // 5. Scroll Reveal Observer
+        const revealTargets = document.querySelectorAll(".reveal-item");
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver(
+            (entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
+          );
+          revealTargets.forEach((el) => observer.observe(el));
+        } else {
+          revealTargets.forEach((el) => el.classList.add("is-visible"));
+        }
+
+        // 6. Scroll Progress Bar di bawah Navbar
+        const progressBar = document.getElementById("scroll-progress-bar");
+        window.addEventListener("scroll", () => {
+          if (!progressBar) return;
+          const scrollTop = window.scrollY;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+          progressBar.style.width = `${pct}%`;
+        });
+
+        // 7. Animasi Bounce Ikon Keranjang + Refresh Stok Split-Screen saat Checkout
+        const origAddToCart = window.addToCart;
+        window.addToCart = (id) => {
+          origAddToCart(id);
+          const cartBtn = document.getElementById("shopping-cart-button");
+          if (cartBtn) {
+            cartBtn.classList.remove("cart-bounce");
+            void cartBtn.offsetWidth;
+            cartBtn.classList.add("cart-bounce");
+          }
+        };
+
+        // 8. Kontrol Audio BGM Loop Otomatis
+        const audio = document.getElementById("bg-music");
+        const toggleBtn = document.getElementById("bgm-toggle-btn");
+        const label = document.getElementById("bgm-label");
+        if (!audio || !toggleBtn || !label) return;
+
+        audio.volume = 0.35;
+        let userPaused = false;
+
+        const updateUI = (isPlaying) => {
+          toggleBtn.classList.toggle("playing", isPlaying);
+          label.textContent = isPlaying ? "Senja BGM • On" : "Musik • Off";
+        };
+
+        const tryPlayAudio = () => {
+          if (userPaused) return;
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.then(() => updateUI(true)).catch(() => updateUI(false));
+          }
+        };
+
+        tryPlayAudio();
+
+        const unlockOnFirstInteraction = () => {
+          if (!userPaused && audio.paused) {
+            tryPlayAudio();
+          }
+          document.removeEventListener("click", unlockOnFirstInteraction);
+          document.removeEventListener("touchstart", unlockOnFirstInteraction);
+          document.removeEventListener("keydown", unlockOnFirstInteraction);
+        };
+
+        document.addEventListener("click", unlockOnFirstInteraction);
+        document.addEventListener("touchstart", unlockOnFirstInteraction);
+        document.addEventListener("keydown", unlockOnFirstInteraction);
+
+        toggleBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (audio.paused) {
+            userPaused = false;
+            audio.play().then(() => updateUI(true));
+          } else {
+            userPaused = true;
+            audio.pause();
+            updateUI(false);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

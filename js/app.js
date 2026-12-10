@@ -1,3 +1,5 @@
+const ADMIN_WHATSAPP_NUMBER = "6285877669323";
+
 /* ================= State & Storage Helpers ================= */
 const getProducts = () => {
   const saved = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
@@ -191,7 +193,7 @@ const renderCartDrawer = () => {
           <span>Alamat Pengiriman</span>
           <input type="text" id="cust-address" required placeholder="Alamat lengkap tujuan pengiriman">
         </label>
-        <button type="submit" class="checkout-button">Checkout Sekarang</button>
+        <button type="submit" class="checkout-button">Checkout dan Kirim ke WhatsApp</button>
       </form>
     `
       : "";
@@ -260,10 +262,39 @@ const handleCheckoutSubmit = (e) => {
     })),
   };
 
+  const whatsappMessage = [
+    "☕ *PESANAN BARU*",
+    "*Kopi Kenangan Senja*",
+    "━━━━━━━━━━━━━━━━━━",
+    "Halo Admin, saya ingin memesan:",
+    "",
+    `*Kode pesanan:* ${orderCode}`,
+    `*Tanggal:* ${newOrder.date}`,
+    "",
+    "👤 *DATA PEMESAN*",
+    `• Nama: ${customerName}`,
+    `• WhatsApp: ${customerPhone}`,
+    `• Email: ${customerEmail}`,
+    `• Alamat: ${customerAddress}`,
+    "",
+    "🛒 *RINCIAN PESANAN*",
+    ...newOrder.items.flatMap((item, index) => [
+      `${index + 1}. *${item.name}*`,
+      `   ${item.qty} x ${formatRupiah(item.price)} = *${formatRupiah(item.subtotal)}*`,
+    ]),
+    "",
+    `*TOTAL PRODUK: ${formatRupiah(totalAmount)}*`,
+    "_Belum termasuk ongkos kirim._",
+    "",
+    "Mohon konfirmasi pesanan dan info ongkos kirimnya. Terima kasih 🙏",
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
   const orders = getOrders();
   orders.unshift(newOrder);
   saveOrders(orders);
 
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
   saveCart([]);
   renderCartDrawer();
   refreshAllProductViews();
@@ -275,6 +306,8 @@ const handleCheckoutSubmit = (e) => {
         <strong style="color:var(--primary);">Pesanan Berhasil Dibuat!</strong>
         <p style="margin-top:0.5rem;">Kode Order: <strong>${orderCode}</strong></p>
         <p style="color:var(--text-muted); margin-top:0.3rem;">Total: ${formatRupiah(totalAmount)}</p>
+        <p style="color:var(--text-muted); margin-top:0.3rem;">Jika WhatsApp tidak terbuka, klik tombol di bawah untuk mengirim detail pesanan.</p>
+        <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="checkout-button" style="margin-top:1rem;">Kirim Pesanan ke WhatsApp Admin</a>
         <a href="orders.html" class="checkout-button" style="margin-top:1rem;">Lihat Riwayat Pesanan</a>
       </div>
     `;
